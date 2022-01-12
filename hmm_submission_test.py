@@ -1,6 +1,7 @@
 import unittest
 import platform
 import hashlib
+
 # from hmm_submission import part_1_a, part_2_a
 # from hmm_submission import viterbi, multidimensional_viterbi
 
@@ -12,15 +13,17 @@ else:
     NIX = True
     print("Test on Linux/OS X system")
 
+
 def print_success_message(test_case):
     print("UnitTest {0} passed successfully!".format(test_case))
 
-class TestPart1a(unittest.TestCase):        
+
+class TestPart1a(unittest.TestCase):
 
     def test_prior(self, part_1_a):
         (b_prior_probs, b_transition_probs, b_emission_paras,
-        c_prior_probs, c_transition_probs, c_emission_paras,
-        h_prior_probs, h_transition_probs, h_emission_paras) = part_1_a()
+         c_prior_probs, c_transition_probs, c_emission_paras,
+         h_prior_probs, h_transition_probs, h_emission_paras) = part_1_a()
 
         b_prior = sum(b_prior_probs.values())
         c_prior = sum(c_prior_probs.values())
@@ -33,9 +36,9 @@ class TestPart1a(unittest.TestCase):
 
     def test_b_emission(self, part_1_a):
         (b_prior_probs, b_transition_probs, b_emission_paras,
-        c_prior_probs, c_transition_probs, c_emission_paras,
-        h_prior_probs, h_transition_probs, h_emission_paras) = part_1_a()
-        
+         c_prior_probs, c_transition_probs, c_emission_paras,
+         h_prior_probs, h_transition_probs, h_emission_paras) = part_1_a()
+
         mean, std = b_emission_paras['B1']
         mean_hash = hashlib.sha256(str.encode(str(mean))).hexdigest()
         std_hash = hashlib.sha256(str.encode(str(std))).hexdigest()
@@ -59,14 +62,14 @@ class TestPart1a(unittest.TestCase):
         self.assertEqual("c308fb57f5aa803bbcddeecac1e547d2b7010018758e72252cb7ceca298e4dbf", mean_hash, msg)
         msg = 'incorrect std for letter BUY, state B3'
         self.assertEqual("69f775cb8dc0f5d96d0c78826f813fc17b99018aee95f8d34e30f7e3f46743ba", std_hash, msg)
-        
+
         print_success_message("test_b_emission")
 
     def test_c_emission(self, part_1_a):
         (b_prior_probs, b_transition_probs, b_emission_paras,
-        c_prior_probs, c_transition_probs, c_emission_paras,
-        h_prior_probs, h_transition_probs, h_emission_paras) = part_1_a()
-        
+         c_prior_probs, c_transition_probs, c_emission_paras,
+         h_prior_probs, h_transition_probs, h_emission_paras) = part_1_a()
+
         mean, std = c_emission_paras['C1']
         mean_hash = hashlib.sha256(str.encode(str(mean))).hexdigest()
         std_hash = hashlib.sha256(str.encode(str(std))).hexdigest()
@@ -93,11 +96,10 @@ class TestPart1a(unittest.TestCase):
 
         print_success_message("test_c_emission")
 
-
     def test_h_emission(self, part_1_a):
         (b_prior_probs, b_transition_probs, b_emission_paras,
-        c_prior_probs, c_transition_probs, c_emission_paras,
-        h_prior_probs, h_transition_probs, h_emission_paras) = part_1_a()
+         c_prior_probs, c_transition_probs, c_emission_paras,
+         h_prior_probs, h_transition_probs, h_emission_paras) = part_1_a()
 
         mean, std = h_emission_paras['H1']
         mean_hash = hashlib.sha256(str.encode(str(mean))).hexdigest()
@@ -125,11 +127,10 @@ class TestPart1a(unittest.TestCase):
 
         print_success_message("test_h_emission")
 
-
     def test_b_transition(self, part_1_a):
         (b_prior_probs, b_transition_probs, b_emission_paras,
-        c_prior_probs, c_transition_probs, c_emission_paras,
-        h_prior_probs, h_transition_probs, h_emission_paras) = part_1_a()
+         c_prior_probs, c_transition_probs, c_emission_paras,
+         h_prior_probs, h_transition_probs, h_emission_paras) = part_1_a()
 
         for state, probs in b_transition_probs.items():
             checksum = sum(probs.values())
@@ -140,8 +141,8 @@ class TestPart1a(unittest.TestCase):
 
     def test_c_transition(self, part_1_a):
         (b_prior_probs, b_transition_probs, b_emission_paras,
-        c_prior_probs, c_transition_probs, c_emission_paras,
-        h_prior_probs, h_transition_probs, h_emission_paras) = part_1_a()
+         c_prior_probs, c_transition_probs, c_emission_paras,
+         h_prior_probs, h_transition_probs, h_emission_paras) = part_1_a()
 
         for state, probs in c_transition_probs.items():
             checksum = sum(probs.values())
@@ -152,8 +153,8 @@ class TestPart1a(unittest.TestCase):
 
     def test_h_transition(self, part_1_a):
         (b_prior_probs, b_transition_probs, b_emission_paras,
-        c_prior_probs, c_transition_probs, c_emission_paras,
-        h_prior_probs, h_transition_probs, h_emission_paras) = part_1_a()
+         c_prior_probs, c_transition_probs, c_emission_paras,
+         h_prior_probs, h_transition_probs, h_emission_paras) = part_1_a()
 
         for state, probs in h_transition_probs.items():
             checksum = sum(probs.values())
@@ -161,6 +162,7 @@ class TestPart1a(unittest.TestCase):
                    '(get {})').format(state, checksum)
             self.assertAlmostEqual(1.0, checksum, places=3, msg=msg)
         print_success_message("test_h_transition")
+
 
 class TestPart1b(unittest.TestCase):
 
@@ -170,8 +172,8 @@ class TestPart1b(unittest.TestCase):
         h_states = ['H1', 'H2', 'H3', 'Hend']
 
         (b_prior_probs, b_transition_probs, b_emission_paras,
-        c_prior_probs, c_transition_probs, c_emission_paras,
-        h_prior_probs, h_transition_probs, h_emission_paras) = part_1_a()
+         c_prior_probs, c_transition_probs, c_emission_paras,
+         h_prior_probs, h_transition_probs, h_emission_paras) = part_1_a()
 
         states = b_states + c_states + h_states
         prior = b_prior_probs
@@ -192,10 +194,10 @@ class TestPart1b(unittest.TestCase):
         states, prior, trans, emiss = self.setup(part_1_a)
         seq, prob = viterbi(evidence, states, prior, trans, emiss)
         msg = ('when evidence is an empty list, return "None" or [], '
-                'get {}').format(seq)
+               'get {}').format(seq)
         self.assertTrue(seq in [None, []], msg)
         msg = ('when evidence is an empty list, return prob=0.0, '
-                'get {}').format(prob)
+               'get {}').format(prob)
         self.assertTrue(prob == 0., msg)
         print_success_message("test_viterbi_case1")
 
@@ -209,7 +211,6 @@ class TestPart1b(unittest.TestCase):
         self.assertEqual(seq_ans, seq)
         print_success_message("test_viterbi_case2")
 
-
     def test_viterbi_case3(self, part_1_a, viterbi):
         evidence = [40]
         prob_ans = 0.0392573919648
@@ -219,7 +220,6 @@ class TestPart1b(unittest.TestCase):
         self.assertAlmostEqual(prob_ans, prob, places=7)
         self.assertEqual(seq_ans, seq)
         print_success_message("test_viterbi_case3")
-
 
     def test_viterbi_realsample1(self, part_1_a, viterbi):
         """
@@ -235,7 +235,6 @@ class TestPart1b(unittest.TestCase):
         # print(seq)
         self.assertEqual(seq_ans, seq)
         print_success_message("test_viterbi_realsample1")
-
 
     def test_viterbi_realsample2(self, part_1_a, viterbi):
         """
@@ -270,8 +269,8 @@ class TestPart2a(unittest.TestCase):
 
     def test_prior(self, part_2_a):
         (b_prior_probs, b_transition_probs, b_emission_paras,
-        c_prior_probs, c_transition_probs, c_emission_paras,
-        h_prior_probs, h_transition_probs, h_emission_paras) = part_2_a()
+         c_prior_probs, c_transition_probs, c_emission_paras,
+         h_prior_probs, h_transition_probs, h_emission_paras) = part_2_a()
 
         b_prior = sum(b_prior_probs.values())
         c_prior = sum(c_prior_probs.values())
@@ -284,8 +283,8 @@ class TestPart2a(unittest.TestCase):
 
     def test_b_emission(self, part_2_a):
         (b_prior_probs, b_transition_probs, b_emission_paras,
-        c_prior_probs, c_transition_probs, c_emission_paras,
-        h_prior_probs, h_transition_probs, h_emission_paras) = part_2_a()
+         c_prior_probs, c_transition_probs, c_emission_paras,
+         h_prior_probs, h_transition_probs, h_emission_paras) = part_2_a()
 
         right, left = b_emission_paras['B1']
         rmean, rstd = right
@@ -341,9 +340,9 @@ class TestPart2a(unittest.TestCase):
 
     def test_c_emission(self, part_2_a):
         (b_prior_probs, b_transition_probs, b_emission_paras,
-        c_prior_probs, c_transition_probs, c_emission_paras,
-        h_prior_probs, h_transition_probs, h_emission_paras) = part_2_a()
-        
+         c_prior_probs, c_transition_probs, c_emission_paras,
+         h_prior_probs, h_transition_probs, h_emission_paras) = part_2_a()
+
         right, left = c_emission_paras['C1']
         rmean, rstd = right
         meanhash = hashlib.sha256(str.encode(str(rmean))).hexdigest()
@@ -398,8 +397,8 @@ class TestPart2a(unittest.TestCase):
 
     def test_h_emission(self, part_2_a):
         (b_prior_probs, b_transition_probs, b_emission_paras,
-        c_prior_probs, c_transition_probs, c_emission_paras,
-        h_prior_probs, h_transition_probs, h_emission_paras) = part_2_a()
+         c_prior_probs, c_transition_probs, c_emission_paras,
+         h_prior_probs, h_transition_probs, h_emission_paras) = part_2_a()
 
         right, left = h_emission_paras['H1']
         rmean, rstd = right
@@ -435,7 +434,6 @@ class TestPart2a(unittest.TestCase):
         msg = 'incorrect std for letter HOUSE, state H2, left hand'
         self.assertEqual("bd35d613fab9688815eb6b23a666f04b97a416c67e10a40c68566beddbd1c8ec", stdhash, msg)
 
-
         right, left = h_emission_paras['H3']
         rmean, rstd = right
         meanhash = hashlib.sha256(str.encode(str(rmean))).hexdigest()
@@ -456,8 +454,8 @@ class TestPart2a(unittest.TestCase):
 
     def test_b_transition(self, part_2_a):
         (b_prior_probs, b_transition_probs, b_emission_paras,
-        c_prior_probs, c_transition_probs, c_emission_paras,
-        h_prior_probs, h_transition_probs, h_emission_paras) = part_2_a()
+         c_prior_probs, c_transition_probs, c_emission_paras,
+         h_prior_probs, h_transition_probs, h_emission_paras) = part_2_a()
 
         for state, probs in b_transition_probs.items():
             right, left = zip(*probs.values())
@@ -472,8 +470,8 @@ class TestPart2a(unittest.TestCase):
 
     def test_c_transition(self, part_2_a):
         (b_prior_probs, b_transition_probs, b_emission_paras,
-        c_prior_probs, c_transition_probs, c_emission_paras,
-        h_prior_probs, h_transition_probs, h_emission_paras) = part_2_a()
+         c_prior_probs, c_transition_probs, c_emission_paras,
+         h_prior_probs, h_transition_probs, h_emission_paras) = part_2_a()
 
         for state, probs in c_transition_probs.items():
             right, left = zip(*probs.values())
@@ -488,9 +486,9 @@ class TestPart2a(unittest.TestCase):
 
     def test_h_transition(self, part_2_a):
         (b_prior_probs, b_transition_probs, b_emission_paras,
-        c_prior_probs, c_transition_probs, c_emission_paras,
-        h_prior_probs, h_transition_probs, h_emission_paras) = part_2_a()
-        
+         c_prior_probs, c_transition_probs, c_emission_paras,
+         h_prior_probs, h_transition_probs, h_emission_paras) = part_2_a()
+
         for state, probs in h_transition_probs.items():
             right, left = zip(*probs.values())
 
@@ -502,6 +500,7 @@ class TestPart2a(unittest.TestCase):
             self.assertAlmostEqual(1.0, sum(left), places=2, msg=msg)
         print_success_message("test_h_transition")
 
+
 class TestPart2b(unittest.TestCase):
     def setup(self, part_2_a):
         b_states = ['B1', 'B2', 'B3', 'Bend']
@@ -509,8 +508,8 @@ class TestPart2b(unittest.TestCase):
         h_states = ['H1', 'H2', 'H3', 'Hend']
 
         (b_prior_probs, b_transition_probs, b_emission_paras,
-        c_prior_probs, c_transition_probs, c_emission_paras,
-        h_prior_probs, h_transition_probs, h_emission_paras) = part_2_a()
+         c_prior_probs, c_transition_probs, c_emission_paras,
+         h_prior_probs, h_transition_probs, h_emission_paras) = part_2_a()
 
         states = b_states + c_states + h_states
         prior = b_prior_probs
@@ -530,21 +529,20 @@ class TestPart2b(unittest.TestCase):
         evidence = []
         states, prior, trans, emiss = self.setup(part_2_a)
         seq, prob = multidimensional_viterbi(evidence,
-                            states,
-                            prior,
-                            trans,
-                            emiss)
+                                             states,
+                                             prior,
+                                             trans,
+                                             emiss)
         msg = ('when evidence is an empty list, return "None" or [], '
-                'get {}').format(seq)
+               'get {}').format(seq)
         self.assertTrue(seq in [None, []], msg)
         msg = ('when evidence is an empty list, return prob=0.0, '
-                'get {}').format(prob)
+               'get {}').format(prob)
         self.assertTrue(prob == 0., msg)
 
         print_success_message("test_viterbi_case1")
 
     def test_viterbi_case2(self, part_2_a, multidimensional_viterbi):
-
         evidence = [(50, 100)]
         prob_ans = 1.18078362571e-05
         seq_ans = ['B1']
@@ -552,10 +550,10 @@ class TestPart2b(unittest.TestCase):
         states, prior, trans, emiss = self.setup(part_2_a)
 
         seq, prob = multidimensional_viterbi(evidence,
-                                            states,
-                                            prior,
-                                            trans,
-                                            emiss)
+                                             states,
+                                             prior,
+                                             trans,
+                                             emiss)
         self.assertAlmostEqual(prob_ans, prob, places=9)
         self.assertEqual(seq_ans, seq)
 
@@ -569,10 +567,10 @@ class TestPart2b(unittest.TestCase):
         states, prior, trans, emiss = self.setup(part_2_a)
 
         seq, prob = multidimensional_viterbi(evidence,
-                                            states,
-                                            prior,
-                                            trans,
-                                            emiss)
+                                             states,
+                                             prior,
+                                             trans,
+                                             emiss)
         self.assertAlmostEqual(prob_ans, prob, places=15)
         self.assertEqual(seq_ans, seq)
 
@@ -593,10 +591,10 @@ class TestPart2b(unittest.TestCase):
         states, prior, trans, emiss = self.setup(part_2_a)
 
         seq, prob = multidimensional_viterbi(evidence,
-                                            states,
-                                            prior,
-                                            trans,
-                                            emiss)
+                                             states,
+                                             prior,
+                                             trans,
+                                             emiss)
         self.assertAlmostEqual(prob_ans, prob, places=32)
         self.assertEqual(seq_ans, seq)
 
@@ -617,10 +615,10 @@ class TestPart2b(unittest.TestCase):
         states, prior, trans, emiss = self.setup(part_2_a)
 
         seq, prob = multidimensional_viterbi(evidence,
-                                            states,
-                                            prior,
-                                            trans,
-                                            emiss)
+                                             states,
+                                             prior,
+                                             trans,
+                                             emiss)
         self.assertAlmostEqual(prob_ans, prob, places=32)
         self.assertEqual(seq_ans, seq)
 
@@ -641,10 +639,10 @@ class TestPart2b(unittest.TestCase):
         states, prior, trans, emiss = self.setup(part_2_a)
 
         seq, prob = multidimensional_viterbi(evidence,
-                                            states,
-                                            prior,
-                                            trans,
-                                            emiss)
+                                             states,
+                                             prior,
+                                             trans,
+                                             emiss)
         self.assertAlmostEqual(prob_ans, prob, places=38)
         self.assertEqual(seq_ans, seq)
 
@@ -656,9 +654,9 @@ class TestPart2b(unittest.TestCase):
         Actual words: BUY HOUSE
         """
         right_y = [48, 53, 54, 53, 48, 48, 48, 53, 48, 48, 46, 46,
-                    53, 58, 66, 72, 71, 76, 76, 76, 76]
+                   53, 58, 66, 72, 71, 76, 76, 76, 76]
         left_y = [85, 74, 70, 66, 64, 64, 64, 60, 60, 60, 50, 50,
-                    57, 67, 74, 85, 84, 89, 93, 93, 94]
+                  57, 67, 74, 85, 84, 89, 93, 93, 94]
         evidence = list(zip(right_y, left_y))
 
         prob_ans = 3.838599461219723e-75
@@ -666,13 +664,13 @@ class TestPart2b(unittest.TestCase):
         states, prior, trans, emiss = self.setup(part_2_a)
 
         seq_ans = ['B1', 'B2', 'B3', 'B3', 'B3', 'B3', 'B3',
-                    'B3', 'H1', 'H1','H1', 'H1', 'H2', 'H3',
-                    'H3', 'H3', 'H3', 'H3', 'H3', 'H3', 'H3']
+                   'B3', 'H1', 'H1', 'H1', 'H1', 'H2', 'H3',
+                   'H3', 'H3', 'H3', 'H3', 'H3', 'H3', 'H3']
         seq, prob = multidimensional_viterbi(evidence,
-                                            states,
-                                            prior,
-                                            trans,
-                                            emiss)
+                                             states,
+                                             prior,
+                                             trans,
+                                             emiss)
         self.assertAlmostEqual(prob_ans, prob, places=77)
         self.assertEqual(seq_ans, seq)
 
@@ -684,9 +682,9 @@ class TestPart2b(unittest.TestCase):
         Actual words: BUY CAR
         """
         right_y = [42, 40, 41, 43, 52, 55, 59, 60, 55, 47, 39, 32,
-                    34, 36, 42, 42, 42, 34, 25]
+                   34, 36, 42, 42, 42, 34, 25]
         left_y = [138, 133, 123, 115, 104, 91, 76, 70, 67, 67, 62,
-                    56, 48, 43, 43, 44, 46, 52, 65]
+                  56, 48, 43, 43, 44, 46, 52, 65]
         evidence = list(zip(right_y, left_y))
 
         prob_ans = 8.3138718215932126e-71
@@ -694,13 +692,13 @@ class TestPart2b(unittest.TestCase):
         states, prior, trans, emiss = self.setup(part_2_a)
 
         seq_ans = ['B1', 'B1', 'B1', 'B1', 'B1', 'B1', 'B2',
-                    'B3','B3', 'B3', 'C1', 'C1', 'C1', 'C1',
-                    'C1', 'C1', 'C1', 'C1', 'C1']
+                   'B3', 'B3', 'B3', 'C1', 'C1', 'C1', 'C1',
+                   'C1', 'C1', 'C1', 'C1', 'C1']
         seq, prob = multidimensional_viterbi(evidence,
-                                            states,
-                                            prior,
-                                            trans,
-                                            emiss)
+                                             states,
+                                             prior,
+                                             trans,
+                                             emiss)
         self.assertAlmostEqual(prob_ans, prob, places=71)
         self.assertEqual(seq_ans, seq)
 
